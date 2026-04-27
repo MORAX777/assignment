@@ -1,0 +1,590 @@
+{
+  "schema": "dt-fellowship-reflection-tree/v1",
+  "title": "Daily Reflection Tree",
+  "startNodeId": "n01",
+  "axes": [
+    { "id": "locus", "left": "victim", "right": "victor" },
+    { "id": "orientation", "left": "entitlement", "right": "contribution" },
+    { "id": "radius", "left": "self-centric", "right": "altrocentric" }
+  ],
+  "nodes": [
+    {
+      "id": "n01",
+      "type": "start",
+      "title": "Opening",
+      "text": "Welcome to the Daily Reflection Tree. This is a deterministic, rule-based reflection flow. No LLM is used at runtime.",
+      "next": "n02"
+    },
+    {
+      "id": "n02",
+      "type": "bridge",
+      "title": "Session frame",
+      "text": "You will move through three axes in order: locus, orientation, and radius.",
+      "next": "n03"
+    },
+    {
+      "id": "n03",
+      "type": "question",
+      "axis": "locus",
+      "title": "Axis 1 / Main question",
+      "text": "When a day feels off, what explanation shows up first?",
+      "options": [
+        {
+          "key": "A",
+          "label": "Things outside my control mostly caused it.",
+          "signal": "victim",
+          "next": "n04"
+        },
+        {
+          "key": "B",
+          "label": "My choices and habits shaped it.",
+          "signal": "victor",
+          "next": "n04"
+        },
+        {
+          "key": "C",
+          "label": "It feels mixed; some external, some mine.",
+          "signal": "mixed",
+          "next": "n04"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "type": "decision",
+      "axis": "locus",
+      "title": "Interpret locus",
+      "text": "Route the flow based on the chosen locus signal.",
+      "routes": {
+        "victim": "n05",
+        "victor": "n06",
+        "mixed": "n07"
+      }
+    },
+    {
+      "id": "n05",
+      "type": "reflection",
+      "axis": "locus",
+      "polarity": "victim",
+      "title": "Victim reflection",
+      "text": "You may be noticing pressure, frustration, or blocked agency. Name the external constraint clearly before moving on.",
+      "next": "n08"
+    },
+    {
+      "id": "n06",
+      "type": "reflection",
+      "axis": "locus",
+      "polarity": "victor",
+      "title": "Victor reflection",
+      "text": "You are crediting your own agency. Note the action or habit you controlled, not just the outcome.",
+      "next": "n08"
+    },
+    {
+      "id": "n07",
+      "type": "reflection",
+      "axis": "locus",
+      "polarity": "mixed",
+      "title": "Mixed reflection",
+      "text": "Both context and agency seem relevant. Separate what was fixed from what was changeable.",
+      "next": "n08"
+    },
+    {
+      "id": "n08",
+      "type": "bridge",
+      "title": "Locus bridge",
+      "text": "A second question deepens the same axis before moving forward.",
+      "next": "n09"
+    },
+    {
+      "id": "n09",
+      "type": "question",
+      "axis": "locus",
+      "title": "Axis 1 / Deepening question",
+      "text": "What best describes your next move after noticing that explanation?",
+      "options": [
+        {
+          "key": "A",
+          "label": "I wait for the situation to change.",
+          "signal": "victim",
+          "next": "n10"
+        },
+        {
+          "key": "B",
+          "label": "I adjust my behavior or plan.",
+          "signal": "victor",
+          "next": "n10"
+        },
+        {
+          "key": "C",
+          "label": "I ask for help or more context.",
+          "signal": "mixed",
+          "next": "n10"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "type": "decision",
+      "axis": "locus",
+      "title": "Route locus deepening",
+      "text": "Use the second locus signal to choose a deeper reflection.",
+      "routes": {
+        "victim": "n11",
+        "victor": "n12",
+        "mixed": "n13"
+      }
+    },
+    {
+      "id": "n11",
+      "type": "reflection",
+      "axis": "locus",
+      "polarity": "victim-deep",
+      "title": "Locus depth reflection",
+      "text": "Waiting can preserve pain when the system will not change by itself. Ask what small lever still exists.",
+      "next": "n14"
+    },
+    {
+      "id": "n12",
+      "type": "reflection",
+      "axis": "locus",
+      "polarity": "victor-deep",
+      "title": "Locus depth reflection",
+      "text": "Changing your behavior is a leverage move. Capture the smallest repeatable action you can own.",
+      "next": "n14"
+    },
+    {
+      "id": "n13",
+      "type": "reflection",
+      "axis": "locus",
+      "polarity": "mixed-deep",
+      "title": "Locus depth reflection",
+      "text": "Mixed cases often need both acceptance and intervention. Separate what to accept from what to change.",
+      "next": "n14"
+    },
+    {
+      "id": "n14",
+      "type": "bridge",
+      "title": "Move to orientation",
+      "text": "Now the tree shifts from control to contribution versus entitlement.",
+      "next": "n15"
+    },
+    {
+      "id": "n15",
+      "type": "question",
+      "axis": "orientation",
+      "title": "Axis 2 / Main question",
+      "text": "When you think about your role, what stance feels closest?",
+      "options": [
+        {
+          "key": "A",
+          "label": "I expect others or the system to carry the load.",
+          "signal": "entitlement",
+          "next": "n16"
+        },
+        {
+          "key": "B",
+          "label": "I look for ways to contribute, even in a small way.",
+          "signal": "contribution",
+          "next": "n16"
+        },
+        {
+          "key": "C",
+          "label": "I am not sure yet; the role is still unclear.",
+          "signal": "mixed",
+          "next": "n16"
+        }
+      ]
+    },
+    {
+      "id": "n16",
+      "type": "decision",
+      "axis": "orientation",
+      "title": "Interpret orientation",
+      "text": "Route the flow based on the contribution versus entitlement signal.",
+      "routes": {
+        "entitlement": "n17",
+        "contribution": "n18",
+        "mixed": "n19"
+      }
+    },
+    {
+      "id": "n17",
+      "type": "reflection",
+      "axis": "orientation",
+      "polarity": "entitlement",
+      "title": "Entitlement reflection",
+      "text": "Entitlement can hide as frustration or fairness language. Ask what is being assumed rather than contributed.",
+      "next": "n20"
+    },
+    {
+      "id": "n18",
+      "type": "reflection",
+      "axis": "orientation",
+      "polarity": "contribution",
+      "title": "Contribution reflection",
+      "text": "Contribution turns attention toward a useful next step. Identify the value you can add without waiting for permission.",
+      "next": "n20"
+    },
+    {
+      "id": "n19",
+      "type": "reflection",
+      "axis": "orientation",
+      "polarity": "mixed",
+      "title": "Orientation reflection",
+      "text": "Unclear roles often create mixed signals. Clarify expectations before judging the situation too quickly.",
+      "next": "n20"
+    },
+    {
+      "id": "n20",
+      "type": "bridge",
+      "title": "Orientation bridge",
+      "text": "A second orientation question checks whether the stance changes under pressure.",
+      "next": "n21"
+    },
+    {
+      "id": "n21",
+      "type": "question",
+      "axis": "orientation",
+      "title": "Axis 2 / Deepening question",
+      "text": "If the situation stays imperfect, what do you do next?",
+      "options": [
+        {
+          "key": "A",
+          "label": "I keep waiting for a better setup.",
+          "signal": "entitlement",
+          "next": "n22"
+        },
+        {
+          "key": "B",
+          "label": "I contribute where I can and keep going.",
+          "signal": "contribution",
+          "next": "n22"
+        },
+        {
+          "key": "C",
+          "label": "I need more clarity before acting.",
+          "signal": "mixed",
+          "next": "n22"
+        }
+      ]
+    },
+    {
+      "id": "n22",
+      "type": "decision",
+      "axis": "orientation",
+      "title": "Route orientation deepening",
+      "text": "Use the second orientation signal to pick a deeper reflection.",
+      "routes": {
+        "entitlement": "n23",
+        "contribution": "n24",
+        "mixed": "n25"
+      }
+    },
+    {
+      "id": "n23",
+      "type": "reflection",
+      "axis": "orientation",
+      "polarity": "entitlement-deep",
+      "title": "Orientation depth reflection",
+      "text": "Waiting for ideal conditions can block progress. Write down one contribution you can make even without perfect conditions.",
+      "next": "n26"
+    },
+    {
+      "id": "n24",
+      "type": "reflection",
+      "axis": "orientation",
+      "polarity": "contribution-deep",
+      "title": "Orientation depth reflection",
+      "text": "Contribution under imperfection is a strong systems habit. Name the smallest useful action that keeps the chain moving.",
+      "next": "n26"
+    },
+    {
+      "id": "n25",
+      "type": "reflection",
+      "axis": "orientation",
+      "polarity": "mixed-deep",
+      "title": "Orientation depth reflection",
+      "text": "Clarity is useful when it reduces wasted motion. Ask what must be known before action becomes safe.",
+      "next": "n26"
+    },
+    {
+      "id": "n26",
+      "type": "bridge",
+      "title": "Move to radius",
+      "text": "The final axis asks who your thinking centers and what scale of concern you hold.",
+      "next": "n27"
+    },
+    {
+      "id": "n27",
+      "type": "question",
+      "axis": "radius",
+      "title": "Axis 3 / Main question",
+      "text": "Who is most centered in your mind right now?",
+      "options": [
+        {
+          "key": "A",
+          "label": "Mostly me and my own immediate comfort.",
+          "signal": "self",
+          "next": "n28"
+        },
+        {
+          "key": "B",
+          "label": "Me plus the people directly affected by my choices.",
+          "signal": "altrocentric",
+          "next": "n28"
+        },
+        {
+          "key": "C",
+          "label": "A wider group or system beyond me.",
+          "signal": "mixed",
+          "next": "n28"
+        }
+      ]
+    },
+    {
+      "id": "n28",
+      "type": "decision",
+      "axis": "radius",
+      "title": "Interpret radius",
+      "text": "Route the flow based on self-centric versus altrocentric signal.",
+      "routes": {
+        "self": "n29",
+        "altrocentric": "n30",
+        "mixed": "n31"
+      }
+    },
+    {
+      "id": "n29",
+      "type": "reflection",
+      "axis": "radius",
+      "polarity": "self",
+      "title": "Self-centric reflection",
+      "text": "A self-heavy frame can miss impact on others. Check who bears the cost of your current choice.",
+      "next": "n32"
+    },
+    {
+      "id": "n30",
+      "type": "reflection",
+      "axis": "radius",
+      "polarity": "altrocentric",
+      "title": "Altrocentric reflection",
+      "text": "A wider frame can reveal hidden constraints and allies. Notice whose needs and resources should enter the picture.",
+      "next": "n32"
+    },
+    {
+      "id": "n31",
+      "type": "reflection",
+      "axis": "radius",
+      "polarity": "mixed",
+      "title": "Radius reflection",
+      "text": "A broad frame often balances self-protection and collective impact. Identify the circle that matters most for this choice.",
+      "next": "n32"
+    },
+    {
+      "id": "n32",
+      "type": "question",
+      "axis": "radius",
+      "title": "Axis 3 / Deepening question",
+      "text": "What kind of outcome would make this feel responsible to you?",
+      "options": [
+        {
+          "key": "A",
+          "label": "An outcome that protects my own position.",
+          "signal": "self",
+          "next": "n33"
+        },
+        {
+          "key": "B",
+          "label": "An outcome that also helps others involved.",
+          "signal": "altrocentric",
+          "next": "n33"
+        },
+        {
+          "key": "C",
+          "label": "An outcome that balances both.",
+          "signal": "mixed",
+          "next": "n33"
+        }
+      ]
+    },
+    {
+      "id": "n33",
+      "type": "decision",
+      "axis": "radius",
+      "title": "Route radius deepening",
+      "text": "Use the second radius signal to choose a deeper reflection.",
+      "routes": {
+        "self": "n34",
+        "altrocentric": "n35",
+        "mixed": "n36"
+      }
+    },
+    {
+      "id": "n34",
+      "type": "reflection",
+      "axis": "radius",
+      "polarity": "self-deep",
+      "title": "Radius depth reflection",
+      "text": "Protection matters, but it can shrink the frame. Ask whether your choice is defensive or genuinely strategic.",
+      "next": "n37"
+    },
+    {
+      "id": "n35",
+      "type": "reflection",
+      "axis": "radius",
+      "polarity": "altrocentric-deep",
+      "title": "Radius depth reflection",
+      "text": "Responsible choices often widen the circle of benefit. Note one other person or team that should be considered explicitly.",
+      "next": "n37"
+    },
+    {
+      "id": "n36",
+      "type": "reflection",
+      "axis": "radius",
+      "polarity": "mixed-deep",
+      "title": "Radius depth reflection",
+      "text": "Balance can be a practical design choice. Name the trade-off you are intentionally holding.",
+      "next": "n37"
+    },
+    {
+      "id": "n37",
+      "type": "question",
+      "axis": "integration",
+      "title": "Integration question",
+      "text": "Which axis feels most important to revisit before you act?",
+      "options": [
+        {
+          "key": "A",
+          "label": "Locus: how much is mine to own?",
+          "signal": "revisit_locus",
+          "next": "n38"
+        },
+        {
+          "key": "B",
+          "label": "Orientation: am I contributing or expecting?",
+          "signal": "revisit_orientation",
+          "next": "n38"
+        },
+        {
+          "key": "C",
+          "label": "Radius: who else should be in the frame?",
+          "signal": "revisit_radius",
+          "next": "n38"
+        }
+      ]
+    },
+    {
+      "id": "n38",
+      "type": "decision",
+      "axis": "integration",
+      "title": "Route integration",
+      "text": "Route to the axis you want to revisit.",
+      "routes": {
+        "revisit_locus": "n39",
+        "revisit_orientation": "n40",
+        "revisit_radius": "n41"
+      }
+    },
+    {
+      "id": "n39",
+      "type": "reflection",
+      "axis": "integration",
+      "polarity": "locus-revisit",
+      "title": "Locus revisit reflection",
+      "text": "Return to locus and ask what part of the outcome truly belongs to your control.",
+      "next": "n42"
+    },
+    {
+      "id": "n40",
+      "type": "reflection",
+      "axis": "integration",
+      "polarity": "orientation-revisit",
+      "title": "Orientation revisit reflection",
+      "text": "Return to orientation and ask whether your next move adds value or only preserves comfort.",
+      "next": "n42"
+    },
+    {
+      "id": "n41",
+      "type": "reflection",
+      "axis": "integration",
+      "polarity": "radius-revisit",
+      "title": "Radius revisit reflection",
+      "text": "Return to radius and ask whose needs should be included before the final decision.",
+      "next": "n42"
+    },
+    {
+      "id": "n42",
+      "type": "question",
+      "axis": "commitment",
+      "title": "Commitment question",
+      "text": "What commitment do you want to make after this reflection?",
+      "options": [
+        {
+          "key": "A",
+          "label": "Write the insight down.",
+          "signal": "note",
+          "next": "n43"
+        },
+        {
+          "key": "B",
+          "label": "Tell someone else.",
+          "signal": "share",
+          "next": "n43"
+        },
+        {
+          "key": "C",
+          "label": "Change one thing now.",
+          "signal": "act",
+          "next": "n43"
+        }
+      ]
+    },
+    {
+      "id": "n43",
+      "type": "decision",
+      "axis": "commitment",
+      "title": "Route commitment",
+      "text": "Route the commitment signal into the closing reflection.",
+      "routes": {
+        "note": "n44",
+        "share": "n45",
+        "act": "n46"
+      }
+    },
+    {
+      "id": "n44",
+      "type": "reflection",
+      "axis": "commitment",
+      "polarity": "note",
+      "title": "Write-it-down reflection",
+      "text": "Writing an insight down helps turn a passing idea into a repeatable pattern.",
+      "next": "n47"
+    },
+    {
+      "id": "n45",
+      "type": "reflection",
+      "axis": "commitment",
+      "polarity": "share",
+      "title": "Tell-someone reflection",
+      "text": "Sharing the insight creates accountability and makes the reflection visible to others.",
+      "next": "n47"
+    },
+    {
+      "id": "n46",
+      "type": "reflection",
+      "axis": "commitment",
+      "polarity": "act",
+      "title": "Act-now reflection",
+      "text": "Taking one concrete action is the fastest way to test whether the reflection changed your frame.",
+      "next": "n47"
+    },
+    {
+      "id": "n47",
+      "type": "summary",
+      "title": "Summary",
+      "text": "This tree closes by summarizing the dominant signals you selected across locus, orientation, radius, and commitment.",
+      "next": null,
+      "summaryTemplate": "Build a short summary from the counted signals and the last commitment choice."
+    }
+  ]
+}
